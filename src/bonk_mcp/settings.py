@@ -2,12 +2,19 @@ import os
 from solders.pubkey import Pubkey
 from solana.rpc.async_api import AsyncClient
 from dotenv import load_dotenv
+from solders.keypair import Keypair
 
 # Load environment variables
 load_dotenv(override=True)
 
+# For testing purposes, if KEYPAIR is not provided, generate a dummy keypair
 KEYPAIR = os.getenv("KEYPAIR")
-BIRDEYE_API_KEY = os.getenv("BIRDEYE_API_KEY")
+if not KEYPAIR:
+    # Generate a dummy keypair for testing
+    dummy_keypair = Keypair()
+    KEYPAIR = str(dummy_keypair.pubkey())
+
+BIRDEYE_API_KEY = os.getenv("BIRDEYE_API_KEY", "test_api_key_for_testing")
 
 #############################
 # COMPUTE BUDGET SETTINGS
